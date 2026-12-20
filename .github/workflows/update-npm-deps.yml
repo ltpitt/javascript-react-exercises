@@ -52,11 +52,13 @@ jobs:
           git push origin "$BRANCH"
           gh pr create \
             --title "chore(deps): monthly npm dependency update" \
-            --body "Automated monthly npm lock-file refresh across all exercise directories.
-
-All \`package-lock.json\` files have been regenerated with \`npm install --package-lock-only\`, picking up the latest versions that satisfy the ranges declared in each \`package.json\`.
-
-Please review, ensure CI is green, then merge." \
+            --body "$PR_BODY" \
             --base main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_BODY: |
+            Automated monthly npm lock-file refresh across all exercise directories.
+
+            All `package-lock.json` files have been regenerated with `npm install --package-lock-only`, picking up the latest versions that satisfy the ranges declared in each `package.json`.
+
+            Please review, ensure CI is green, then merge.
